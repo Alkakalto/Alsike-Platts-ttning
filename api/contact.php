@@ -1,10 +1,12 @@
 <?php
 declare(strict_types=1);
+ini_set('display_errors', '0');
+ini_set('log_errors', '1');
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
 header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: same-origin');
-function respond(int $status, array $body): never { http_response_code($status); echo json_encode($body, JSON_UNESCAPED_UNICODE); exit; }
+function respond(int $status, array $body): void { http_response_code($status); echo json_encode($body, JSON_UNESCAPED_UNICODE); exit; }
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') { header('Allow: POST'); respond(405, ['success' => false, 'message' => 'Använd formuläret för att skicka din förfrågan.']); }
 $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
 $host = $_SERVER['HTTP_HOST'] ?? '';
@@ -22,12 +24,14 @@ if (session_status() !== PHP_SESSION_ACTIVE) {
     session_set_cookie_params(['lifetime' => 0, 'path' => '/', 'secure' => $secure, 'httponly' => true, 'samesite' => 'Strict']);
     session_start();
 }
-$token = (string)($_POST['csrf_token'] ?? '');
+$token = isset($_POST['csrf_token']) && is_string($_POST['csrf_token']) ? $_POST['csrf_token'] : '';
 if (empty($_SESSION['csrf_token']) || !hash_equals((string)$_SESSION['csrf_token'], $token)) respond(403, ['success' => false, 'message' => 'Formuläret har gått ut. Ladda om sidan och försök igen.']);
 if (!empty($_SESSION['last_contact']) && time() - (int)$_SESSION['last_contact'] < 60) respond(429, ['success' => false, 'message' => 'Vänta en liten stund innan du skickar en ny förfrågan.']);
-if (trim((string)($_POST['website'] ?? '')) !== '') respond(422, ['success' => false, 'message' => 'Formuläret kunde inte skickas. Kontakta oss gärna via e-post.']);
+if (!empty($_POST['website']) || (isset($_POST['website']) && !is_string($_POST['website']))) respond(422, ['success' => false, 'message' => 'Formuläret kunde inte skickas. Kontakta oss gärna via e-post.']);
 function field(string $key, int $max): string {
-    $value = trim((string)($_POST[$key] ?? ''));
+    $raw = $_POST[$key] ?? '';
+    if (!is_string($raw)) respond(422, ['success' => false, 'message' => 'Kontrollera att alla fält är korrekt ifyllda.']);
+    $value = trim($raw);
     if (strlen($value) > $max || preg_match('/[\\x00-\\x08\\x0B\\x0C\\x0E-\\x1F\\x7F]/', $value)) respond(422, ['success' => false, 'message' => 'Kontrollera att alla fält är korrekt ifyllda.']);
     return $value;
 }
@@ -35,7 +39,7 @@ $name = field('name', 100); $phone = field('phone', 40); $email = field('email',
 if ($name === '' || $message === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) respond(422, ['success' => false, 'message' => 'Kontrollera namn, e-postadress och meddelande.']);
 $configFile = __DIR__ . '/config.php';
 if (!is_file($configFile)) respond(500, ['success' => false, 'message' => 'Formuläret är inte färdigkonfigurerat. Mejla oss gärna direkt.']);
-$config = require $configFile;
+try { $config = require $configFile; } catch (Throwable $error) { respond(500, ['success' => false, 'message' => 'Formuläret kunde inte skicka din förfrågan. Mejla oss gärna direkt.']); }
 foreach (['to_email', 'from_email', 'from_name'] as $required) if (empty($config[$required]) || !is_string($config[$required])) respond(500, ['success' => false, 'message' => 'Formuläret kunde inte skicka din förfrågan. Mejla oss gärna direkt.']);
 if (!filter_var($config['to_email'], FILTER_VALIDATE_EMAIL) || !filter_var($config['from_email'], FILTER_VALIDATE_EMAIL)) respond(500, ['success' => false, 'message' => 'Formuläret kunde inte skicka din förfrågan. Mejla oss gärna direkt.']);
 $safeName = str_replace(["\r", "\n"], ' ', $name);

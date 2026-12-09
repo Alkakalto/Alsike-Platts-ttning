@@ -5,6 +5,7 @@
   document.querySelectorAll("[data-email-link]").forEach(el => { el.href = `mailto:${data.email || "per.olander@alsikeplattsattning.se"}`; });
   document.querySelectorAll("[data-email-display]").forEach(el => { el.textContent = data.email || "per.olander@alsikeplattsattning.se"; });
   document.querySelectorAll("[data-bkr-link]").forEach(el => { el.href = data.bkrUrl; });
+  document.querySelectorAll("[data-legal]").forEach(el => { el.textContent = `${data.legalName || "Alsike Plattsättning Entreprenad AB"} · Org.nr ${data.orgNumber || "556729-4169"}`; });
   document.querySelectorAll("[data-year]").forEach(el => { el.textContent = new Date().getFullYear(); });
 
   const menuButton = document.querySelector(".menu-toggle");
@@ -20,12 +21,19 @@
       projectList.innerHTML = '<div class="empty-state"><span class="empty-icon" aria-hidden="true">▦</span><h2>Projekt kommer snart</h2><p>Vi sammanställer just nu ett urval av genomförda arbeten. Referensbilder publiceras snart.</p></div>';
     } else data.projects.forEach(project => {
       const card = document.createElement("article"); card.className = "project-card";
-      const image = document.createElement("img"); image.src = project.image; image.alt = project.title || "Projektbild"; image.loading = "lazy";
+      if (project.image) {
+        const image = document.createElement("img"); image.src = project.image;
+        image.alt = project.imageAlt || [project.title, project.type, project.location].filter(Boolean).join(" – ");
+        image.loading = "lazy"; card.append(image);
+      } else {
+        const placeholder = document.createElement("div"); placeholder.className = "project-placeholder";
+        placeholder.setAttribute("aria-hidden", "true"); card.append(placeholder);
+      }
       const body = document.createElement("div"); body.className = "project-card-body";
       const title = document.createElement("h2"); title.textContent = project.title || "Plattsättningsprojekt";
       const meta = document.createElement("p"); meta.className = "project-meta"; meta.textContent = [project.type, project.location].filter(Boolean).join(" · ");
       const description = document.createElement("p"); description.textContent = project.description || "";
-      body.append(meta, title, description); card.append(image, body); projectList.append(card);
+      body.append(meta, title, description); card.append(body); projectList.append(card);
     });
   }
 
@@ -78,14 +86,19 @@
     try {
       const csrfResponse = await fetch(data.csrfEndpoint || "./api/csrf.php", { credentials: "same-origin", headers: { Accept: "application/json" } });
       if (!csrfResponse.ok) throw new Error("csrf");
-      const csrf = await csrfResponse.json(); if (!csrf.token) throw new Error("csrf");
+      const csrf = await csrfResponse.json().catch(() => null); if (!csrf?.token) throw new Error("csrf");
       const payload = new FormData(form); payload.set("csrf_token", csrf.token);
       const response = await fetch(data.formEndpoint || "./api/contact.php", { method: "POST", body: payload, credentials: "same-origin", headers: { Accept: "application/json" } });
-      const answer = await response.json();
-      if (!response.ok || !answer.success) throw new Error(answer.message || "Det gick inte att skicka förfrågan.");
+      const answer = await response.json().catch(() => null);
+      if (!response.ok || !answer?.success) {
+        const requestError = new Error();
+        requestError.publicMessage = answer?.message || "Det gick inte att skicka just nu.";
+        throw requestError;
+      }
       result.textContent = answer.message || "Tack, din förfrågan har skickats."; form.reset();
     } catch (error) {
-      result.textContent = `${error.message || "Det gick inte att skicka just nu."} Försök igen eller mejla oss direkt: ${email}.`;
+      const message = error?.publicMessage || (error?.message === "csrf" ? "Formuläret kunde inte ansluta just nu." : "Det gick inte att skicka just nu.");
+      result.textContent = `${message} Försök igen eller mejla oss direkt: ${email}.`;
       const link = document.createElement("a"); link.href = `mailto:${email}`; link.textContent = "Skicka e-post"; link.className = "result-email"; result.append(" ", link);
     } finally { submit.disabled = false; }
   });

@@ -14,20 +14,21 @@ Publicera webbplatsens statiska filer via projektets GitHub Pages-inställningar
 
 Redigera kontaktuppgifter, BKR-länk, endpoint-adresser, `showProjects` och projektlistan i `assets/js/site-data.js`. Sidornas rubriker och längre texter redigeras direkt i respektive HTML-fil.
 
-## 4. Hämta från kunden på måndag
+## 4. Uppgifter att stämma av med kunden
 
 - Bekräfta kontaktuppgifter och att telefon/e-post ska visas som angivet.
 - Be om tre till fem riktiga projektbilder, exempel på filnamn: `project-01.jpg`, `project-02.jpg`, `project-03.jpg`.
 - Bekräfta skriftligt att bilderna får publiceras och be om titel, ort, typ av arbete och en kort beskrivning för varje bild.
-- Be kunden kontrollera att bilderna inte visar personer eller privata detaljer utan godkännande.
+- Om inga bilder finns: be om en titel, ort, typ av arbete och kort beskrivning per projekt. Korten fungerar även utan bild.
+- Kontrollera att bilder inte visar personer eller privata detaljer utan godkännande.
 - Bekräfta webbplatsens produktionsdomän innan sitemap eller domänberoende metadata skapas.
 - Be webbhotellet/kunden om avsändaradress som är tillåten på domänen och bekräfta att PHP `mail()` fungerar.
 
-Bildinstruktioner finns även i `assets/images/README.md`.
+Bildinstruktioner finns även i `assets/images/README.md`. Startsidan har ett illustrativt kollage med material och verktyg; det visar inte ett kundprojekt.
 
 ## 5. Aktivera projektgalleriet
 
-Lägg bilder under `assets/images/projects/` och fyll i poster i `projects` i `assets/js/site-data.js`, till exempel `{ image: "assets/images/projects/project-01.jpg", title: "...", location: "...", type: "...", description: "..." }`. Ändra därefter `showProjects` från `false` till `true`. Galleri-bilder får `loading="lazy"` automatiskt.
+Fyll i poster i `projects` i `assets/js/site-data.js` och ändra därefter `showProjects` från `false` till `true`. En projektpost kan innehålla titel, ort, arbetstyp och beskrivning även om bild saknas; då visas en grafisk platshållare. Om en godkänd bild finns lägger du den under `assets/images/projects/` och anger både `image` och en beskrivande `imageAlt`. Galleri-bilder får `loading="lazy"` automatiskt. Se `assets/images/README.md` för exempel.
 
 ## 6. Testa PHP lokalt
 

@@ -10,6 +10,7 @@ window.SITE_DATA = {
   formEndpoint: "./api/contact.php",
   csrfEndpoint: "./api/csrf.php",
   showProjects: false,
-  // På måndag: lägg in riktiga, godkända projektbilder och fyll i titel, ort, typ och beskrivning.
+  // Lägg till projektposter här när innehållet är bekräftat. Bilden är valfri.
+  // När en bild finns: lägg till dess sökväg och skriv imageAlt som beskriver bilden sakligt.
   projects: []
 };
