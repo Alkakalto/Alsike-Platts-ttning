@@ -94,3 +94,12 @@
     .footer-inner>div:first-child>a img{display:block;width:220px;max-width:100%;height:auto;mix-blend-mode:normal;filter:none;opacity:1}
     .topbar-inner>.button{gap:5px}
     @media(max-width:680px){.footer-inner>div:first-child>a img{width:150px}}
+    @media(max-width:680px){
+      .topbar-inner>.button{min-height:40px;padding:8px 13px;font-size:14px;white-space:nowrap;flex:none}
+      .header-number{display:none}
+      .hero-copy{padding:42px 22px 28px}
+      .hero-copy h1{font-size:clamp(35px,8.4vw,41px);line-height:1.12}
+      .hero-copy>.kicker{font-size:11px;letter-spacing:.08em}
+      .hero-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:22px}
+      .hero-actions .button{min-height:50px;padding:10px;font-size:13px;white-space:nowrap}
+    }
