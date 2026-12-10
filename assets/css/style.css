@@ -46,3 +46,47 @@ h1,h2,h3{font-family:var(--font-display);letter-spacing:-.035em}h1{max-width:660
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 .service-card{transition:background .22s,transform .22s}.service-card:hover{position:relative;z-index:1;background:#fbfaf6;transform:translateY(-3px)}
 @media(max-width:700px){.process-grid{align-items:flex-start;flex-direction:column;gap:1.2rem}.site-header{backdrop-filter:none}}
+
+/* Sammanhängande layout och tydligare tryckytor på alla skärmar */
+.button{min-height:50px;border-radius:6px;padding:.78rem 1.4rem;letter-spacing:.01em}
+.button-small{min-height:44px;border-radius:6px}
+.service-grid{gap:1rem;border:0;background:transparent}
+.service-card{min-height:unset;padding:1.5rem 1.6rem;border:1px solid rgba(23,23,20,.08);border-radius:8px;box-shadow:0 6px 22px rgba(34,30,19,.045)}
+.contact-grid{grid-template-columns:minmax(0,780px);justify-content:center;gap:2rem}
+.contact-details{display:grid;grid-template-columns:1fr auto;align-items:end;column-gap:1.5rem}
+.contact-details .eyebrow,.contact-details h2,.contact-details>p:not(.eyebrow){grid-column:1/-1}
+.contact-details .contact-line{min-width:0;margin-top:.7rem;padding:1rem 1.15rem;border:1px solid var(--line);border-radius:7px;background:#fff}
+.contact-line strong{overflow-wrap:anywhere}
+.contact-form{padding:clamp(1.3rem,3vw,2rem);border:1px solid rgba(23,23,20,.08);border-radius:9px;box-shadow:0 10px 32px rgba(34,30,19,.06)}
+.form-row{margin-bottom:1.15rem}
+.form-row input,.form-row textarea{min-height:50px;padding:.8rem .9rem;border:1px solid rgba(23,23,20,.18);border-radius:6px;transition:border-color .2s,box-shadow .2s}
+.form-row textarea{min-height:145px}
+.form-row input:focus,.form-row textarea:focus{border-color:var(--gold);outline:0;box-shadow:0 0 0 3px rgba(167,125,8,.14)}
+.contact-form [type=submit]{min-width:min(100%,220px)}
+.actions{gap:.85rem}
+.cta-inner>.actions{margin-top:0}
+.cta-inner>.actions .button{min-width:148px}
+.hero-grid{gap:clamp(2rem,5vw,4rem)}
+.hero-copy{max-width:560px}
+.hero-collage{border-radius:9px}
+.hero-collage img{aspect-ratio:1.34}
+.page-hero h1{font-size:clamp(2.4rem,4.2vw,3.35rem)}
+.project-card,.empty-state{border-radius:9px}
+.project-card{box-shadow:0 8px 26px rgba(34,30,19,.06)}
+.project-card img{border-radius:8px 8px 0 0}
+.contact-line:hover{border-color:rgba(167,125,8,.5);background:#fffdf7}
+@media(max-width:700px){
+  .container{width:min(calc(100% - 2rem),600px)}
+  .service-grid{grid-template-columns:1fr;gap:.7rem}
+  .service-card{padding:1.2rem 1.25rem}
+  .contact-grid{gap:1.3rem}
+  .contact-details{grid-template-columns:1fr;align-items:start}
+  .contact-details .contact-line{grid-column:1/-1;margin-top:.35rem}
+  .contact-form{padding:1.1rem;border-radius:8px}
+  .contact-form [type=submit]{width:100%}
+  .cta-inner>.actions{width:100%;flex-direction:column}
+  .cta-inner>.actions .button{width:100%}
+  .actions .button{min-height:52px}
+  .hero-collage img{aspect-ratio:1.4}
+}
+@media(max-width:390px){.brand-logo{width:128px}.header-call{font-size:.72rem}.hero h1{font-size:2.2rem}}
