@@ -103,3 +103,4 @@
       .hero-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:22px}
       .hero-actions .button{min-height:50px;padding:10px;font-size:13px;white-space:nowrap}
     }
+    @media(min-width:901px){.hero-copy{width:100%;max-width:none;padding:clamp(56px,6vw,88px) clamp(28px,4vw,64px) clamp(56px,6vw,88px) max(24px,calc((100vw - var(--content))/2))}}
