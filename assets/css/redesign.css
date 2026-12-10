@@ -90,3 +90,7 @@
     .project-placeholder{background:linear-gradient(135deg,#ebe8de,#d8d5c9)}.project-card-body{padding:20px}.project-card h2{margin:4px 0 8px;font-size:24px}.project-card p{color:var(--muted)}.project-meta{margin:0;color:#806515!important;font-size:12px!important;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
     .policy{max-width:760px}.policy h2{margin:30px 0 8px;font-size:23px}.policy h2:first-child{margin-top:0}.policy p{color:#4d554e}.policy a{color:#765900}
     @media(max-width:680px){.subhero{padding:46px 0}.subhero p:last-child{font-size:16px}.subcontent{padding:45px 0}.project-list{grid-template-columns:1fr}.empty-state{padding:38px 18px}.footer-links{justify-items:start;text-align:left}.page-cta-inner{align-items:flex-start;flex-direction:column}.page-cta-inner .button{width:100%}}
+    .footer-inner>div:first-child>a{display:inline-block;padding:5px;border-radius:4px;background:#fff}
+    .footer-inner>div:first-child>a img{display:block;width:220px;max-width:100%;height:auto;mix-blend-mode:normal;filter:none;opacity:1}
+    .topbar-inner>.button{gap:5px}
+    @media(max-width:680px){.footer-inner>div:first-child>a img{width:150px}}
