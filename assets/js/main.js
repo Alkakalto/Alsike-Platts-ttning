@@ -20,7 +20,7 @@
     menuButton.addEventListener("click", () => setMenu(menuButton.getAttribute("aria-expanded") !== "true"));
     nav.addEventListener("click", event => { if (event.target.closest("a")) setMenu(false); });
     document.addEventListener("keydown", event => { if (event.key === "Escape") setMenu(false); });
-    document.addEventListener("click", event => { if (!event.target.closest(".header-inner") && menuButton.getAttribute("aria-expanded") === "true") setMenu(false); });
+    document.addEventListener("click", event => { if (!event.target.closest(".topbar-inner, .header-inner") && menuButton.getAttribute("aria-expanded") === "true") setMenu(false); });
   }
 
   const projectList = document.getElementById("project-list");
