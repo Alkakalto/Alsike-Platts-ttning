@@ -10,10 +10,18 @@
 
   const menuButton = document.querySelector(".menu-toggle");
   const nav = document.getElementById("primary-nav");
-  if (menuButton && nav) menuButton.addEventListener("click", () => {
-    const open = menuButton.getAttribute("aria-expanded") !== "true";
-    menuButton.setAttribute("aria-expanded", String(open)); nav.classList.toggle("is-open", open);
-  });
+  if (menuButton && nav) {
+    const setMenu = open => {
+      menuButton.setAttribute("aria-expanded", String(open));
+      menuButton.setAttribute("aria-label", open ? "Stäng meny" : "Öppna meny");
+      menuButton.textContent = open ? "Stäng" : "Meny";
+      nav.classList.toggle("is-open", open);
+    };
+    menuButton.addEventListener("click", () => setMenu(menuButton.getAttribute("aria-expanded") !== "true"));
+    nav.addEventListener("click", event => { if (event.target.closest("a")) setMenu(false); });
+    document.addEventListener("keydown", event => { if (event.key === "Escape") setMenu(false); });
+    document.addEventListener("click", event => { if (!event.target.closest(".header-inner") && menuButton.getAttribute("aria-expanded") === "true") setMenu(false); });
+  }
 
   const projectList = document.getElementById("project-list");
   if (projectList) {
