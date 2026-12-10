@@ -24,7 +24,7 @@ Redigera kontaktuppgifter, BKR-länk, endpoint-adresser, `showProjects` och proj
 - Bekräfta webbplatsens produktionsdomän innan sitemap eller domänberoende metadata skapas.
 - Be webbhotellet/kunden om avsändaradress som är tillåten på domänen och bekräfta att PHP `mail()` fungerar.
 
-Bildinstruktioner finns även i `assets/images/README.md`. Startsidan har ett illustrativt kollage med material och verktyg; det visar inte ett kundprojekt.
+Bildinstruktioner finns även i `assets/images/README.md`. Företagslogotypen visas i sidhuvudet. Startsidan använder en illustrativ bild av ett generiskt plattsättningsmoment, inte ett kundprojekt.
 
 ## 5. Aktivera projektgalleriet
 

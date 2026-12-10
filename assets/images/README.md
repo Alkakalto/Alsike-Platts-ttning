@@ -1,6 +1,6 @@
 # Projektbilder
 
-`material-collage.jpg` är ett illustrativt kollage av material, provplatta och verktyg för startsidan. Det visar inte kundprojekt och ska inte användas som projektbild eller referens.
+`logo-alsike.jpg` är företagets bifogade logotyp. `hero-plattsattning.jpg` är en illustrativ bild av ett generiskt plattsättningsmoment för startsidan, inte ett kundprojekt eller en referensbild. `material-collage.jpg` är ett extra illustrativt kollage av material och verktyg och visas inte på startsidan.
 
 Lägg endast in riktiga projektbilder som kunden har godkänt för publicering. Använd gärna optimerade JPG-bilder med beskrivande alt-text via projektets titel.
 
